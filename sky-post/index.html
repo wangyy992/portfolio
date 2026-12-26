@@ -1,0 +1,235 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>云海末班邮船 · The Last Sky Post</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{color-scheme:dark;--gold:#ffda90;--mint:#93f7e3;--line:#b7daff45}
+body{margin:0;background:#07152e;color:#fff6dc;font:16px/1.65 "PingFang SC","Microsoft Yahei",sans-serif;user-select:none}
+#sky,#dust,#veil{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#sky{background:center/cover url(cover.webp);transition:opacity .6s;overflow:hidden}
+#sky i{position:absolute;width:max(100vw,178vh);height:max(56.25vw,100vh);left:50%;top:50%;transform:translate(-50%,-50%);background:url(islands.webp);background-size:201% 201%}
+#veil{background:linear-gradient(90deg,#040e2975,transparent 62%),linear-gradient(0deg,#061530aa,transparent 30%)}
+body.play #veil{background:linear-gradient(90deg,#02142adb,#03133383 55%,#03132b22)}
+button{font:inherit;color:inherit;background:#0b2244df;border:1px solid var(--line);border-radius:12px;padding:10px 17px;cursor:pointer;touch-action:manipulation;transition:.18s;box-shadow:0 3px 0 #02132e66}
+button:active{transform:translateY(2px)}
+@media(hover:hover){button:hover{border-color:var(--gold);color:var(--gold);filter:brightness(1.17)}}
+button:disabled{opacity:.45;cursor:default}
+button.main{color:#39271d;background:linear-gradient(#ffe5a6,#ffbd72);font-weight:bold;border-color:#ffecbb;box-shadow:0 4px 0 #ac583d,0 8px 22px #fc8c3426}
+#app{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:76px 5vw 38px}
+nav{position:absolute;top:max(18px,env(safe-area-inset-top));left:4%;width:92%;display:flex;align-items:center;justify-content:space-between;z-index:2}
+nav button{padding:7px 13px;font-size:14px;border-radius:30px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+small,.label{font: bold 12px/1.6 monospace;letter-spacing:2px;color:var(--gold)}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:"Songti SC","Noto Serif CJK SC",serif}
+h1{font-size:min(7.2vw,11vh);letter-spacing:.06em;line-height:1.22;text-shadow:0 5px #263153,0 8px 26px #020921;margin:15px 0 28px}
+h1 span{display:block;margin-left:.7em;color:#ffdda0}
+h2{font-size:clamp(25px,3.3vw,44px);letter-spacing:.06em;margin:6px 0 12px;line-height:1.35}
+h3{font-size:23px}p{line-height:1.95;white-space:pre-line;margin:12px 0 20px}
+.home{margin-right:auto;margin-left:4vw;animation:rise 1s both}
+.home .main{min-width:200px;font-size:18px;letter-spacing:4px}
+.home .row{margin-top:18px}
+.foot{position:absolute;bottom:18px;left:5vw;font:12px monospace;letter-spacing:2px;color:#c4def1}
+.card{background:linear-gradient(135deg,#102d4ef7,#081730f7);border:1px solid #bddfff55;border-radius:22px;box-shadow:0 18px 65px #0005,inset 0 0 0 5px #06163062;padding:clamp(22px,3vw,42px);width:min(480px,100%);animation:rise .45s both}
+.story{margin-right:auto;margin-left:3vw;align-self:flex-end;margin-bottom:4vh}
+.story button{margin-top:9px}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.voyage{display:flex;align-items:center;gap:clamp(24px,5vw,85px)}
+#chart{width:min(54vw,73svh,640px);aspect-ratio:1;position:relative;border-radius:20px;border:2px solid #96ded99c;box-shadow:0 0 0 6px #081c39,0 0 0 7px #d4b783a8,0 15px 55px #00102299;overflow:hidden;background:#0b2945ed;touch-action:none}
+#map{display:block;width:100%;height:100%}
+.info{padding:18px;background:#061734b8;border-radius:18px;width:min(34vw,390px);text-shadow:0 2px 6px #001028}
+.info p{font-size:15px;min-height:3.9em}
+.stats{display:flex;gap:14px;background:#041733b8;border-radius:12px;padding:10px 14px;justify-content:space-between;font-size:14px}
+.ok{color:var(--mint)}
+.pad{display:grid;grid-template-columns:repeat(3,60px);justify-content:center;gap:6px;margin:18px auto}
+.pad button{padding:4px;font-size:25px;background:#163557}
+.pad button:first-child{grid-column:2}.pad button:nth-child(2){grid-column:1}
+.actions{justify-content:center}.actions button{font-size:14px;padding:8px 13px}
+dialog{padding:0;border:0;background:none;color:inherit;max-height:90svh;width:min(92vw,490px);border-radius:22px}
+dialog::backdrop{background:#000d24b8;backdrop-filter:blur(6px)}
+dialog .card{width:100%}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:9px 0 16px}
+.grid button{padding:8px 0;font-size:14px}
+b{color:var(--gold)}.wide{width:100%}
+@media(max-aspect-ratio:1/1){
+#sky{background-position:68% center}#sky i{left:44%}
+#veil{background:linear-gradient(0deg,#051434ec,transparent 78%)}
+#app{padding:75px 5vw 32px}.home{margin-top:auto;margin-bottom:6vh;margin-left:1vw}
+h1{font-size:clamp(49px,13vw,88px)}.story{margin:auto auto 0}
+.voyage{flex-direction:column;gap:22px;width:100%}
+#chart{width:min(89vw,55svh,600px)}
+.info{padding:8px;width:min(93vw,600px);display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px}
+.info h2{font-size:21px;margin:0;grid-row:2}.info small{grid-column:1}
+.stats{grid-column:2;grid-row:1/3;font-size:12px;gap:9px;padding:8px}
+.info p{grid-column:1/3;min-height:3.4em;margin:0;line-height:1.6;font-size:14px}
+.pad{grid-template-columns:repeat(3,47px);margin:0;gap:3px}.pad button{font-size:21px;padding:2px}
+.actions{max-width:166px;gap:5px}.actions button{padding:7px 9px}
+}
+@media(max-height:580px) and (orientation:landscape){
+#app{padding:50px 4vw 14px}nav{top:6px}nav button{padding:4px 10px}
+.info{width:42vw;padding:5px}.info h2{font-size:21px;margin:0}.info p{font-size:13px;line-height:1.5;min-height:3em;margin:4px 0}.stats{padding:4px 9px}.pad{margin:5px;grid-template-columns:repeat(3,48px)}.pad button{font-size:19px;padding:1px}.actions button{padding:4px 10px}
+.story{width:65vw;margin:0 auto 0 0;padding:18px}.story p{margin:4px 0;font-size:14px;line-height:1.6}.story h2{font-size:23px;margin:2px 0}.story button{padding:6px 12px}.foot{display:none}
+}
+</style>
+<div id=sky></div><div id=veil></div><canvas id=dust></canvas><main id=app></main><dialog id=pop></dialog>
+<script>
+const $=id=>document.getElementById(id),app=$('app'),pop=$('pop'),maps=[".T....G....##.S....E.#....##.......#.#.#..#.#....", "G#....#.#........S.#..E........#.##.T.#...#....#.", "....#....#..##E...#.......SG##..........##..T#...", "#G.......#..#..E#.#..T..#.....#S....#......#.#...", "G#.#..E........##.#..###S.........#.T........#...", "........##..#S..#.TG...#E.........##.#......##...", "#...##......T.#....S#.....G#......E..###........#", "....##.#S.##.........E#........T#.#...#...#...G..", "#E.#G.....#....#...#.#.#.#.S.#.....T......#......"],
+ports=['雨水洗衣店','无人电影院','退潮灯塔'],names=['第一次顺风','屋檐下的雨','一件小毛衣','过期的票根','银幕背面','散场以后','雾中来电','鲸的呼吸','最后一盏灯'],
+times=['20:07','20:41','21:15','22:06','23:18','00:00','01:47','03:09','04:59'],
+ends=['等风的人','向南的船','第十枚邮票'],
+letters=[
+['给洗衣店的阿婆','阿婆，红毛衣洗小了。你上次说，等我穿不下它，就可以一个人坐船去很远的地方。\n我偷偷用了热水。\n还有，袖口那块破洞是猫咬的。','阿婆从洗衣机里捞出一件巴掌大的毛衣，笑得直不起腰。她拿出针线，问你要把它改成什么。','一副留在家的手套','一条出海的红围巾','她把手套挂在门后，说小孩玩够了总要回来堆雪人。','她把围巾绕在白猫脖子上。你这才发现，它原先戴的那条，已经褪成了很淡的粉色。'],
+['给放电影的姐姐','姐姐，你说我走以后，千万别把这卷胶片洗出来。对不起，我洗了。\n整整四十分钟，只有一把空椅子。最后三秒钟，你跑进来把镜头盖上了。\n我很喜欢最后三秒。','放映员把两张票塞进你手里。她指着旁边的空椅子说，妹妹坐船走的那晚，我以为我按的是暂停。','陪她把四十分钟看完','借她的相机拍一段今天','银幕下起雨来。第十七分钟，画面里晃过一条白尾巴。原来那天有人陪她等。','她把镜头转向你。快门响起前，你下意识比了个剪刀手。她轻轻说，怎么连这个也没变。'],
+['给灯塔值夜的人','爸，今天我把船开到鲸鱼背上去了。风好大。我有点害怕。\n你能不能一直开着灯？哪怕有一天我忘了自己从哪里出发，也能顺着光一直开回来。','守灯人摘下眼镜，叫出了你的乳名。白猫从你怀里跳下去，熟门熟路地钻进他的外套。\n「送了九年的信，你终于把自己的送到了。」','让灯照着旧码头','把光转向鲸群','灯下浮出一排小小的刻痕。每长高一厘米，你都要拉着爸爸来这里刻上一刀。','光划过云海。成百上千条鲸鱼同时翻身，露出雪白的肚皮。爸爸说，他也是第一次见。']
+],
+secrets=['毛衣的袖口里藏着一颗乳牙。猫坚称那是它的。','洗衣票背面写着「小满，七岁，第一次离家出走，走到了楼下」。','阿婆给两条围巾都绣了名字。一条叫小满，一条叫大副。','票价是两颗糖。大副掏出一颗，你掏出另一颗。','空椅子的靠背上，刻着一条有翅膀的鲸鱼。','胶卷盒里有张合照。姐姐举着相机，你抱着还没睁眼的大副。','灯塔每晚闪九下。你一直以为那是航标，原来那是你的岁数。','第九年，大副学会了用爪子按汽笛。它每天对着灯塔回九声。','九枚邮票拼成一张寄件单。寄件人是大副，收件人是小满，内件品名写着「一个早晨」。']
+let s={open:0,stars:[],best:[],choices:[],end:[],mode:'intro',at:0,mute:false},saved=false
+try{let a=JSON.parse(localStorage.skyPost1||'null');if(a){Object.assign(s,a);saved=true}}catch{}
+function save(){saved=true;try{localStorage.skyPost1=JSON.stringify(s)}catch{}}
+let ac,beat=0
+function tone(n,len=.6,vol=.065,delay=0){
+ if(!ac||s.mute||document.hidden)return
+ let o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+delay;o.frequency.value=220*2**(n/12);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+len)
+}
+document.addEventListener('click',()=>{try{ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state=='suspended')ac.resume();tone(16,.18,.025)}catch{}},true)
+setInterval(()=>{let root=[0,-5,-7,-3,0,-5,-2,-7][beat>>3],n=[0,7,12,16,19,16,12,7][beat%8];if(beat%8==0)tone(root-12,4,.055);if(beat%8!=5)tone(root+n+(beat%16==3?3:0),2,.028);beat=(beat+1)%64},490)
+const btn=(a,b,c='')=>`<button class="${c}" onclick="${b}">${a}</button>`,count=()=>s.stars.filter(Boolean).length
+let scene=-1,playing=false,level=0,run,historyList,anim,tip='',replay=false
+function bg(n){if(scene==n)return;scene=n;$('sky').innerHTML=n<0?'':`<i style="background-position:${n%2*100}% ${(n>>1)*100}%"></i>`}
+function screen(n,html,play=false){
+ pop.close();playing=play;anim=null;bg(n);document.body.className=play?'play':''
+ app.innerHTML=`<nav><div class=row>${n==-1&&!play?'<small>✦　SKY POST　/　09</small>':btn('⌂ 首页','home()')+btn('航海册 '+count()+'/9','book()')}</div>${btn(s.mute?'♫ 关':'♫ 开','sound(this)')}</nav>`+html;scrollTo(0,0)
+}
+function sound(el){s.mute=!s.mute;el.innerText=s.mute?'♫ 关':'♫ 开';if(saved)save()}
+function modal(title,body){pop.innerHTML=`<div class=card><h3>${title}</h3>${body}</div>`;pop.showModal()}
+function home(){screen(-1,`<div class=home><small>✧　THE LAST SKY POST</small><h1>云海<span>末班邮船</span></h1>${btn(saved?'继续航行　›':'启程　 ›','resume()','main')}<div class=row>${btn('航海册　'+count()+'/9','book()')}${btn('玩法','help()')}</div></div><div class=foot>夜航班次　·　19:59 — 05:20</div>`)}
+function help(){modal('大副的航行手册','<p>在海图上滑动，或按方向键、WASD、屏幕箭头。船会一直顺风滑到云礁或边界。也可直接点同一行或列。</p><p>经过 <b>信封</b> 取信，再<b>停在灯塔</b>投递。顺路收集发光的星形邮票，集齐九枚能读到另一种结局。可以随时撤回或看提示。</p><p>进度自动保存在当前浏览器。中途离开会从本关起点继续。</p>'+btn('知道了','pop.close()','main wide'))}
+function story(n,tag,title,body,buttons){screen(n,`<section class="card story"><small>${tag}</small><h2>${title}</h2><p>${body}</p>${buttons}</section>`)}
+function mark(mode,i){s.mode=mode;s.at=i;save()}
+function resume(){replay=false;let i=s.at;({intro:()=>intro(0),sail:()=>start(i),read:()=>read(i),choose:()=>choose(i),reply:()=>reply(i),end:()=>ending(i)})[s.mode]()}
+function intro(i){story(i?0:-1,'序章　/　19:59',i?'大副的第一课':'一只猫在等你',i?'「爪子够不到舵，你来开。」\n\n在海图上滑动，船会一直滑到云礁或边界。经过信封捎上信，再停在红顶灯塔。\n\n「还有，发光的星星是我的邮票。方便的话，帮我捡一下。」':'你在一艘小邮船上醒来，口袋里只有三张空白信纸。白猫用尾巴扫掉你帽子上的星屑。\n\n「又忘了？每过一座岛，信纸上就会多几行字。天亮以前，要把它们送回去。」',btn(i?'接过船舵　→':'跟它上船　→',i?'start(0)':'intro(1)','main'))}
+function read(i){let l=letters[i];mark('read',i);story(i,'第 '+(i+1)+' 封信　/　'+ports[i],l[0],l[1],btn('递出信件　→','choose('+i+')','main'))}
+function choose(i){mark('choose',i);let l=letters[i];story(i,ports[i],['一团红毛线','两张电影票','久违的乳名'][i],l[2],[0,1].map(j=>btn(l[j+3],`s.choices[${i}]=${j};reply(${i})`,'wide')).join(''))}
+function reply(i){mark('reply',i);story(i,ports[i],'回音',letters[i][5+s.choices[i]],btn(i==2?'迎接日出':'驶向下一座岛',i==2?'finish()':'start('+(i*3+3)+')','main'))}
+function finish(){s.open=9;ending(count()==9?2:+(s.choices.reduce((a,b)=>a+b,0)>=2))}
+function ending(i){s.end[i]=true;mark('end',i);story(3,'终章　0'+(i+1)+'　/　03',ends[i],['你把邮船拴在家门口。早餐有一碗凉了一点的面，和三个人争着给你剥的鸡蛋。\n\n从那天起，灯塔下多了一间小邮局。每天傍晚，你替那些还在海上漂着的人，给家里报一声平安。','太阳升起时，你在船舷上写下了自己的名字。九年来，第一次，你记得自己要去哪里。\n\n爸爸在码头上挥手。你使劲挥回去。这次船里多了一架相机，和一张写好回程日期的船票。','大副把九枚邮票排好，在正中间盖了一枚梅花形的爪印。\n\n「九年前你捡到我的时候，说等我长大了，就带我去看鲸鱼。你每晚都带我看。现在该我带你回家吃早饭了。」\n\n你翻到寄件单背面。签收处，九岁的你歪歪扭扭地写着，明天见。'][i],btn('翻开航海册','book()','main')+' '+btn('回到起点','home()'))}
+function book(){
+ let h=ports.map((p,j)=>`<b>${p}</b><div class=grid>${[0,1,2].map(k=>{let i=j*3+k;return i>s.open?'<button disabled>未抵达</button>':btn((s.stars[i]?'★ ':'☆ ')+('0'+(i+1))+'<br>'+(s.best[i]?s.best[i]+' 步':'出航'),'visit('+i+')')}).join('')}</div>`).join('')
+ modal('航海册　'+count()+' / 9',h+'<div class=row>'+btn('邮票故事','album()')+btn('结局 '+s.end.filter(Boolean).length+'/3','gallery()')+btn('返回','pop.close()')+'</div>')
+}
+function visit(i){if(i===s.open&&s.mode!='intro'){resume();return}replay=i<s.open;start(i)}
+function album(){modal('大副的邮票册',secrets.map((a,i)=>'<p><b>0'+(i+1)+'</b>　'+(s.stars[i]?a:'尚未拾取')+'</p>').join('')+btn('返回','book()'))}
+function gallery(){modal('日出的三种颜色','<p>三次回信中，更多次选择留下或远行，会抵达不同的清晨。集齐邮票后，大副还会给你一封信。</p>'+ends.map((a,i)=>s.end[i]?btn(a,'ending('+i+')','wide'):'<button class=wide disabled>尚未解锁</button>').join('')+(s.end.some(Boolean)?btn('重新回信','review(0)','wide')+(count()==9?btn('拆开大副的信','ending(2)','main wide'):''):'')+btn('返回','book()'))}
+function review(i){if(i==3){ending(+(s.choices.reduce((a,b)=>a+b,0)>=2));return}
+ let l=letters[i];story(i,'重读来信',l[0],l[1]+'\n'+l[2],[0,1].map(j=>btn(l[j+3],`s.choices[${i}]=${j};save();review(${i+1})`,'wide')).join(''))}
+const dirs=[-7,1,7,-1],arrows=['↑','→','↓','←']
+function start(i){
+ level=i;if(!replay)mark('sail',i)
+ run={p:maps[i].indexOf('S'),k:0};historyList=[];tip='';let n=Math.floor(i/3)
+ screen(n,`<div class=voyage><div id=chart><canvas id=map width=980 height=980 aria-label="滑动控制邮船"></canvas></div><div class=info><small>0${i+1} / 09　·　${times[i]}　${ports[n]}</small><h2>${names[i]}</h2><div class=stats id=stats></div><p id=tip></p><div class=pad>${[0,3,2,1].map(d=>btn(arrows[d],'move('+d+')')).join('')}</div><div class="row actions">${btn('撤回','undo()')+btn('重来','start(level)')+btn('提示','hint()')+btn('？','help()')}</div></div></div>`,true)
+ let el=$('map'),x,y;el.onpointerdown=e=>{x=e.clientX;y=e.clientY;el.setPointerCapture(e.pointerId)}
+ el.onpointerup=e=>{let a=e.clientX-x,b=e.clientY-y;if(Math.hypot(a,b)<12){let r=el.getBoundingClientRect();a=Math.floor((x-r.left)*7/r.width)-run.p%7;b=Math.floor((y-r.top)*7/r.height)-Math.floor(run.p/7);if(a*b||(!a&&!b))return}move(Math.abs(a)>Math.abs(b)?a>0?1:3:b>0?2:0)}
+ statusUI()
+}
+function statusUI(){
+ $('stats').innerHTML=`<span class="${run.k&1?'ok':''}">✉ ${run.k&1?'已取':'待取'}</span><span class="${run.k&2?'ok':''}">${run.k&2?'★':'☆'} 邮票</span><span>${historyList.length} 步</span>`
+ $('tip').innerText=tip||(run.k&1?'信收好了！让船停在红顶灯塔。经过星星可以收集邮票。':'滑动海图，船遇到云礁或边界才停。先经过金色信封，再停在灯塔。')
+}
+function slide(r,d){
+ let p=r.p,k=r.k,b=maps[level],v=dirs[d]
+ while(p+v>=0&&p+v<49&&!(v==1&&p%7==6||v==-1&&p%7==0)&&b[p+v]!='#'){
+ p+=v;if(b[p]=='E')k|=1;if(b[p]=='T')k|=2
+ }return {p,k}
+}
+function won(r){return maps[level][r.p]=='G'&&(r.k&1)}
+function hint(){
+ if(anim)return
+ let q=[[run,'']],seen=new Set(),best=''
+ for(let [r,path] of q){
+ let key=r.p*4+r.k;if(seen.has(key))continue;seen.add(key)
+ if(won(r)){if(!best)best=path;if(r.k&2){best=path;break}continue}
+ for(let i=0;i<4;i++)q.push([slide(r,i),path+i])
+ }
+ tip=best?'大副用尾巴指向 '+arrows[best[0]]+'　沿这条路线还要 '+best.length+' 步。':'这里吹不回去了，撤回几步或重来吧。';statusUI()
+}
+function move(d){
+ if(!playing||anim||pop.open)return
+ let r=slide(run,d);tip=''
+ if(r.p==run.p){tone(-10,.22);tip='这边被挡住了，换个风向吧。';statusUI();return}
+ historyList.push(run);anim={from:run,to:r,t:performance.now(),d,dur:160+Math.abs((r.p-run.p)/dirs[d])*65};tone(4,.4)
+}
+function undo(){if(anim||!historyList.length)return;run=historyList.pop();tip='';statusUI()}
+document.onkeydown=e=>{if(!playing||pop.open)return;let k=e.key.toLowerCase(),d=['arrowup','arrowright','arrowdown','arrowleft'].indexOf(k);if(d<0&&k.length==1)d='wdsa'.indexOf(k);if(d>=0){e.preventDefault();move(d)}if(k=='z')undo()}
+function arrive(){
+ let old=run;run=anim.to;anim=null
+ if(old.k!=run.k){tone(12);tone(19,.8,.07,.13)}
+ if(maps[level][run.p]=='G'&&!(run.k&1))tip='码头到了，可你的邮袋还是空的。先去拿信吧。'
+ statusUI();if(!won(run))return
+ let i=level,got=run.k&2
+ s.best[i]=Math.min(s.best[i]||Infinity,historyList.length)
+ if(got)s.stars[i]=true
+ if(!replay){s.open=i+1;mark(i%3==2?'read':'sail',i%3==2?Math.floor(i/3):i+1)}else save()
+ playing=false;[0,7,12,16,19].forEach((n,j)=>tone(n,1.5,.06,.12*j))
+ modal(got?'★　捡到一枚邮票':'顺利靠岸',`<p>第 ${i+1} 航段　·　${historyList.length} 步　·　最佳 ${s.best[i]} 步</p><p>${got?secrets[i]:['纸上慢慢浮出一行字。墨水有一股晒干的棉布味。','地址栏上出现了两个小小的字。大副把脑袋凑得很近。','最后一笔落下。现在你知道这封信该交给谁了。'][i%3]}</p>`+(replay?btn(count()==9&&s.end.some(Boolean)?'查看结局':'返回航海册',count()==9&&s.end.some(Boolean)?'home();gallery()':'home();book()','main'):btn(i%3==2?'展开信纸　→':'下一航段　→','resume()','main'))+' '+btn('再航一次','replay=true;start(level)'))
+}
+pop.oncancel=e=>{if(!playing&&$('chart')){e.preventDefault();home();book()}}
+const dust=$('dust'),ctx=dust.getContext('2d'),particles=Array.from({length:90},()=>[Math.random(),Math.random(),Math.random()])
+function resize(){dust.width=innerWidth;dust.height=innerHeight}resize();addEventListener('resize',resize)
+let c
+function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+function circle(x,y,r,color){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=color;c.fill()}
+function poly(a,color){c.beginPath();a.forEach(([x,y])=>c.lineTo(x,y));c.closePath();c.fillStyle=color;c.fill()}
+const ink='#07182f',white='#fff3c9',red='#ee6247',gold='#ffc453'
+function icon(a,t,i){
+ c.save();c.translate(i%7*140+70,Math.floor(i/7)*140+70)
+ let h=Math.sin(t*2+i)*3
+ if(a=='#'){
+ for(let [x,y,r] of [[-28,7,25],[24,6,28],[-6,-8,33]]){
+ circle(x,y+10,r,'#27476b');circle(x,y,r,'#527ba1');circle(x,y-6,r*.88,'#79a2bd');circle(x-6,y-12,r*.58,'#93b9d0')}
+ rect(-43,27,86,7,'#45668e');rect(-34,34,60,5,'#36557b')
+ }else if(a=='G'){
+ circle(0,0,59,'#4bfce328');circle(0,0,48,'#42ffe530')
+ rect(-40,31,80,12,ink);poly([[-25,32],[-14,-24],[14,-24],[25,32]],white);rect(-19,3,38,12,red);rect(-20,-36,40,17,ink);rect(-13,-34,26,13,gold);poly([[-28,-36],[0,-58],[28,-36]],red);rect(-6,19,12,13,ink)
+ }else if(a=='E'&&!(run.k&1)){
+ c.translate(0,h);c.shadowColor=gold;c.shadowBlur=22;rect(-43,-30,86,60,gold);c.shadowBlur=0;poly([[-43,-30],[0,10],[43,-30]],'#b95836');poly([[-43,-30],[0,3],[43,-30]],white);circle(0,5,10,red)
+ }else if(a=='T'&&!(run.k&2)){
+ c.translate(0,h);c.shadowColor='#ffe378';c.shadowBlur=25
+ poly(Array.from({length:10},(_,j)=>{let r=j%2?20:44;return [Math.sin(j*Math.PI/5)*r,-Math.cos(j*Math.PI/5)*r]}),gold);circle(-3,-5,10,white)
+ }else if(a=='S'){circle(0,0,9,'#81cee57a')}
+ c.restore()
+}
+function boat(x,y,t,dir){
+ c.save();c.translate(x,y+Math.sin(3*t)*3);if(dir==1)c.scale(-1,1)
+ c.scale(4.8,4.8)
+ let sprite=['             xx       ','            xrrx      ','           xrrrx      ','              xx      ','   x  x   xxxxxxxx    ','   xxxx  xrrrrrrrrx   ','  xwwwwx xxxxxxxxxx   ','  xwxwwx  xyyxyyx     ','   xrrrxx xyyxyyx     ','xxxxxxxxxxxxxxxxxxxxx ',' xwwwwwwwwwwwwwwwwwx  ','  xrrrrrxddxrrrrrrx   ','   xbbbbxxxxbbbbbx    ','    xxxxxxxxxxxxx     ']
+ sprite.forEach((row,j)=>[...row].forEach((k,i)=>{if(k!=' ')rect(i-11,j-7,1.05,1.05,({x:ink,w:'#fff6df',r:red,b:'#9a3938',d:'#527193',y:gold})[k])}))
+ rect(-7,8,16,.7,'#a2ffff');rect(-5,10,9,.5,'#79e8fc');c.restore()
+}
+function draw(t){
+ c=$('map').getContext('2d');c.clearRect(0,0,980,980)
+ for(let i=0;i<49;i++){
+ let x=i%7*140,y=Math.floor(i/7)*140
+ rect(x+1,y+1,138,138,i%2?'#44899e35':'#5498b14d')
+ rect(x+30+Math.sin(t+i)*12,y+91,21,3,'#b4deff28');rect(x+52+Math.sin(t+i)*12,y+86,12,3,'#b4deff28')
+ icon(maps[level][i],t,i)
+ }
+ let x=run.p%7*140+70,y=Math.floor(run.p/7)*140+70
+ if(anim){
+ let a=anim,f=Math.min(1,(performance.now()-a.t)/a.dur),u=f*f*(3-2*f)
+ x+=(a.to.p%7-run.p%7)*140*u;y+=(Math.floor(a.to.p/7)-Math.floor(run.p/7))*140*u
+ if(f>=1)arrive()
+ }else for(let d=0;d<4;d++){
+ if(slide(run,d).p==run.p)continue
+ c.save();c.translate(x,y);c.rotate(d*Math.PI/2);c.translate(0,-60-Math.sin(t*4)*4);poly([[-10,4],[0,-6],[10,4]],'#b2fff1');c.restore()
+ }
+ boat(x,y,t,anim?.d)
+}
+let last=0
+function frame(ms){
+ requestAnimationFrame(frame);if(ms-last<30&&!anim)return;last=ms
+ let t=ms/1000,w=dust.width,h=dust.height;ctx.clearRect(0,0,w,h)
+ for(let [a,b,z] of particles){
+ let rain=scene==0,x=(a*w+w-t*(rain?80:6)*(1+z)%w)%w,y=(b*h+t*(rain?360:12)*(1+z))%h
+ ctx.fillStyle=rain?'#c0e6ff56':'rgba(255,235,174,'+(.45+.4*Math.sin(2*t+40*a))+')';ctx.fillRect(x,y,1+z*2,rain?12:1+z*2)
+ }
+ if(playing&&!pop.open)draw(t)
+}
+home();requestAnimationFrame(frame)
+</script></html>
