@@ -161,7 +161,7 @@ function move(dt){
  if(free(actor.x+dx,actor.y))actor.x+=dx
  if(free(actor.x,actor.y+dy))actor.y+=dy
  }else{
- let left=dt*151
+ let left=dt*180
  while(route.length&&left>0){
  let p=route[0],n=dist(actor,p)
  if(n<=left){actor={x:p.x,y:p.y};route.shift();left-=n}
@@ -226,7 +226,7 @@ function cancel(){
  delete s.work;job=null;side=0;save();refresh();msg('食材已放回')
 }
 function mount(which=0,x=240,y=160){
- room=which;job=s.work||null;actor={x,y};keys={};moveStick=null;mini=null;route=[];destination=null;effects=[]
+ lastFrame=performance.now();room=which;job=s.work||null;actor={x,y};keys={};moveStick=null;mini=null;route=[];destination=null;effects=[]
  show('walk',room?1:'inside','<div id=deck><div id=hud><span id=aim></span><div id=buttons></div></div><canvas width=960 height=576 id=world aria-label="点地面行走，点设施互动"></canvas><div id=controls><div id=joy><div></div></div><span id=tipMove>点地面行走 · 点物品互动</span><button id=do>互动</button></div></div>','walk')
  canvas=$('world');c=canvas.getContext('2d');c.scale(2,2);refresh();bind()
 }
@@ -377,8 +377,16 @@ function drawMini(){
  box(90,241,300,7,dark);box(90,241,150*m.progress,7,light)
  }
 }
+let layer,layerKey
 function draw(){
- if(room)outside();else interior()
+ if(room)outside()
+ else if(typeof document.createElement=='function'){
+  if(!layer||layerKey!=s.phase){
+   layer=document.createElement('canvas');layer.width=960;layer.height=576
+   let old=c;c=layer.getContext('2d');c.scale(2,2);interior();c=old;layerKey=s.phase
+  }
+  c.drawImage(layer,0,0,480,288)
+ }else interior()
  if(destination||route.length){for(let i=1;i<route.length;i+=3)ova(route[i].x,route[i].y,1.6,1.6,'#ffebacbb')}
  if(!room){
  for(let i=0;i<5;i++)station(i,54+i*93,80)
@@ -409,16 +417,22 @@ function draw(){
  for(let f of effects)box(f.x,f.y,3,3,light)
  if(mini)drawMini()
 }
-function loop(ms){
- requestAnimationFrame(loop)
- let dt=Math.min(.045,(ms-lastFrame)/1000);lastFrame=ms
+function advance(ms){
+ let dt=Math.min(1,Math.max(0,(ms-lastFrame)/1000));lastFrame=ms
  if(mode!='walk'||modal.open||document.hidden)return
  t+=dt
- if(mini)updateMini(dt);else move(dt)
+ if(mini)updateMini(Math.min(.125,dt))
+ else move(destination||route.length?dt:Math.min(.055,dt))
  if(mode!='walk')return
  for(let f of effects){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=160*dt;f.life-=dt}
  effects=effects.filter(a=>a.life>0)
- draw()
+}
+setInterval(()=>{if(mode=='walk'&&performance.now()-lastFrame>=42)advance(performance.now())},40)
+function loop(){
+ requestAnimationFrame(loop)
+ if(mode!='walk'||modal.open||document.hidden)return
+ advance(performance.now())
+ if(mode=='walk'&&!modal.open)draw()
 }
 function coords(e){let r=canvas.getBoundingClientRect();return {x:480*(e.clientX-r.left)/r.width,y:288*(e.clientY-r.top)/r.height}}
 function bind(){
