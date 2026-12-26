@@ -53,7 +53,7 @@ function files(){
 }
 function writeSave(i,ok=false){if(!ok&&get(i,null))return popup('覆盖手动档 '+i+'？',B('确认保存','writeSave('+i+',true)','hot'));put(i,current);files()}
 function readSave(i,ok=false){if(!ok)return popup('读取手动档 '+i+'？','<p>将替换当前自动存档。</p>'+B('确认读取','readSave('+i+',true)','go'));s=get(i,null);save();render()}
-function help(){popup('第一次当店长','<p><b>每天有两次出门行动。</b> 在岛上调查线索、采集食材或陪常客。进货、查看场景、买设备和做午市都不耗行动。</p><p>午市选一道菜，自己定价和备餐量。按预报备餐能减少浪费。晚上两位熟客会来，开门前可以在手账看今天的订单。夜里缺货可加价补买。</p><p>常客吃到想吃的菜，信任 +1，免单再 +1。信任到 0、2、4 可以依次推进三段心事。调查请从朝市的鱼箱开始。</p><p>十四天没有现实时间限制。你可以留下开店、帮夜班工人争取新船，或选择离开。结局后可继续经营。缺钱时可到电台打工，晚上也有免费的茶。</p>'+B('明白了','closePop()','go'))}
+function help(){popup('第一次当店长','<p><b>点地面走路，点设施自动走过去互动。</b>也可以推摇杆，或按 WASD / 方向键和空格。选好午市或晚市的菜，跟金色标记取料、到炉灶按住掌火、送到餐桌。中途取消不扣料。出门后，左栈桥能钓鱼，右栈桥每天能捞一个瓶子。</p><p><b>每天有两次出门行动。</b> 在岛上调查线索、采集食材或陪常客。进货、查看场景、买设备和做午市都不耗行动。</p><p>午市选一道菜，自己定价和备餐量。按预报备餐能减少浪费。晚上两位熟客会来，开门前可以在手账看今天的订单。夜里缺货可加价补买。</p><p>常客吃到想吃的菜，信任 +1，免单再 +1。信任到 0、2、4 可以依次推进三段心事。调查请从朝市的鱼箱开始。</p><p>十四天没有现实时间限制。你可以留下开店、帮夜班工人争取新船，或选择离开。结局后可继续经营。缺钱时可到电台打工，晚上也有免费的茶。</p>'+B('明白了','closePop()','go'))}
 function story(bg,k,h,p,buttons,i=-1){show('story',bg,'<section class="paper story"><div class=dialogue>'+(i>=0?pic(i,'portrait'):'')+'<div>'+tag(k)+'<h2>'+h+'</h2><p>'+p+'</p>'+row(buttons)+'</div></div></section>','below')}
 function phase(p){s.phase=p;save();render()}
 function render(){
@@ -68,15 +68,7 @@ function render(){
 }
 function who(n){let i=schedule[today()][n],v=schedule.slice(0,today()).filter(a=>a.includes(i)).length;return [i,v,wants[i][v]]}
 function requests(){return [0,1].map(n=>{let [i,v,r]=who(n);return row(pic(i,'tiny')+'<div><strong>'+people[i]+'</strong><br><small>'+(s.known.includes(r)?recipes[r][0]:'想吃未学的菜')+'</small></div>')}).join('')}
-function hub(){
- let h=spread('<div>'+tag('南岬岛　/　'+['傍晚','午后','上午'][s.ap])+'<h2>'+(s.extra?'又一个营业日':days[today()][0])+'</h2></div>'+row(requests()))
- h+='<hr><div class="grid four">'+places.map((p,i)=>B(view(i)+'<div><strong>'+p+'　↗</strong><small>'+['鱼货 · 金姨','旧船 · 周家父子','时蔬 · 陈姐','打工 · 闻夏'][i]+'</small><small>'+(clues[s.step]?.[0]==i?(s.day<waitDay()?'第 '+waitDay()+' 日可调查':'◆ 有调查线索'):people.filter((a,j)=>paths[j]==i&&available(j)).join('、')?'● 有新的心事':'随时可去')+'</small></div>','visit('+i+')','tile')).join('')+'</div>'
- if(s.order)h+='<p><b>诊所预订</b>　午市留四份白米、四颗鸡蛋，结算 ¥50。</p>'
- h+=bar(B('进货','market()')+B('设备','upgrade()')+B(s.lunch?'已收午市':s.order?'诊所订单':'经营午市','lunch()','go',s.lunch)+B('傍晚开店　→','openNight()','hot'))
- h+='<hr>'+spread('<small>'+(s.extra?'自由经营 · 没有期限':s.step<4?'调查 '+s.step+'/4　去'+places[clues[s.step][0]]+(s.day<waitDay()?' · 第 '+waitDay()+' 日':'看看'):'✓ 已核对夜渡名单')+'　·　担保 '+crew()+'/5</small>'+B('店长手账','journal()','mini'))
- if(s.day==1)h+='<small>建议先逛朝市，点场景里的光点。进货和午市不耗行动，今晚记得留一条鱼、一份米和一颗蛋。</small>'
- show('hub','harbor','<section class=paper>'+h+'</section>','below')
-}
+function hub(){TIDE.mount()}
 function available(i){return s.q[i]<3&&s.trust[i]>=thresholds[s.q[i]]&&!s.used.includes(i)&&(i!=3||s.q[i]!=1||s.q[1]>=2)}
 function need(i){let j=s.q[i];return j==3?'已担保 · '+rewards[i]:s.used.includes(i)?'明天再聊':i==3&&j==1&&s.q[1]<2?'先听老周讲值夜表':s.trust[i]<thresholds[j]?'还需 '+(thresholds[j]-s.trust[i])+' 点信任':quest[i][j][0]}
 function journal(){
@@ -93,7 +85,7 @@ function visit(i){
  let h=spread('<div>'+tag('南岬岛　/　0'+(i+1))+'<h2>'+places[i]+'</h2></div>'+B('回店','hub()','mini'))
  h+='<div class=search>'+view(i)+details[i].map(([x,y,name],j)=>'<button aria-label="'+name+'" style="left:'+x+'%;top:'+y+'%" class=spot onclick="inspect('+j+')">'+(s.seen.includes(i*3+j)?'✓':'✦')+'</button>').join('')+'</div><small>轻触画面探索　·　查看免费，行动前会确认</small><hr>'
  h+=paths.map((a,j)=>a!=i?'':spread(row(pic(j,'tiny')+'<div>'+people[j]+'　♡ '+s.trust[j]+'<br><small>'+need(j)+'</small></div>')+B('聊聊','meet('+j+')','mini go',!available(j)||!s.ap))+'<hr>').join('')
- h+=row(B(['帮忙收摊 · 鲜鱼 ×3','去堤岸钓鱼 · 鱼 ×2 / 橘 ×2','采收 · 菜、番茄各 ×3','整理唱片 · ¥18'][i],'gather()','dark',!s.ap)+B('回食堂','hub()'))+'<small>聊天和采集各用 1 次行动，今天还可行动 '+s.ap+' 次。</small>'
+ h+=row(B(['帮忙收摊 · 鲜鱼 ×3','去堤岸钓鱼 · 鱼 ×3 / 橘 ×2','采收 · 菜、番茄各 ×3','整理唱片 · ¥18'][i],i==1?'TIDE.mount(1,83,250);TIDE.startFish()':'gather()','dark',!s.ap)+B('回到街上','TIDE.mount(1,60+locationId*120,123)'))+'<small>聊天和采集各用 1 次行动，今天还可行动 '+s.ap+' 次。</small>'
  show('visit',i,'<section class="paper narrow left">'+h+'</section>')
 }
 function waitDay(){return [1,3,6,9][s.step]||0}
@@ -155,7 +147,7 @@ function prep(i){dishId=i;qty=1;markup=0;forecast()}
 function demand(){return Math.max(1,2+Number(!!s.table)+2*(group[dishId]==specials[today()])+(s.q[2]==3)+(has(2)?1+Number(rain()):0)+(s.perfect>=12?1:0)-markup/2)}
 function forecast(){
  let i=dishId,[n,x,p]=recipes[i],m=Math.min(has(1)?6:3,...[...x].map(k=>s.bag[k])),d=demand(),sold=Math.min(d,qty),income=(p+markup)*sold,material=[...x].reduce((v,k)=>v+price(+k),0)
- let h='<div class=dish>'+food(i)+'<div><h3>'+n+'</h3><small>'+recipeName(i)+'<br>按今日进价每份 ¥'+material+'</small></div></div><hr>定价　¥'+(p+markup)+bar([-2,0,2,4].map(v=>B(['实惠','原价','加价','精品'][v/2+1],'markup='+v+';forecast()',markup==v?'active':'')).join(''))+'<hr>备餐　'+qty+' 份　<small>库存及灶台限制 '+m+' 份</small>'+bar(Array.from({length:m},(_,j)=>B(j+1,'qty='+(j+1)+';forecast()',j+1==qty?'active':'')).join(''))+'<p>预计客流 '+d+' 人　·　售出 '+sold+' 份　·　损耗 '+(qty-sold)+' 份<br>收入 ¥'+income+'　按今日进价估算毛利 <b>¥'+(income-qty*material)+'</b></p><small>预报已计入天气、口碑、设备与定价。备好的餐不能留到夜里。合口味满 12 次后客流 +1。</small>'+bar(B('换菜','closePop()')+B('开卖','sell()','hot'))
+ let h='<div class=dish>'+food(i)+'<div><h3>'+n+'</h3><small>'+recipeName(i)+'<br>按今日进价每份 ¥'+material+'</small></div></div><hr>定价　¥'+(p+markup)+bar([-2,0,2,4].map(v=>B(['实惠','原价','加价','精品'][v/2+1],'markup='+v+';forecast()',markup==v?'active':'')).join(''))+'<hr>备餐　'+qty+' 份　<small>库存及灶台限制 '+m+' 份</small>'+bar(Array.from({length:m},(_,j)=>B(j+1,'qty='+(j+1)+';forecast()',j+1==qty?'active':'')).join(''))+'<p>预计客流 '+d+' 人　·　售出 '+sold+' 份　·　损耗 '+(qty-sold)+' 份<br>收入 ¥'+income+'　按今日进价估算毛利 <b>¥'+(income-qty*material)+'</b></p><small>预报已计入天气、口碑、设备与定价。备好的餐不能留到夜里。合口味满 12 次后客流 +1。</small>'+bar(B('换菜','closePop()')+B('进厨房备餐',"TIDE.begin('lunch')",'hot'))
  popup('中午十二点',h)
 }
 function sell(){
@@ -166,10 +158,7 @@ function sell(){
 function openNight(){if(s.order)return courier();
  popup('挂上营业的木牌？',row(requests())+stock()+'<p>'+(s.ap?'还有 '+s.ap+' 次出门行动。':'')+(!s.lunch?'今天还没做午市。':'')+'开门后直接进入晚市，未用机会不会累积。</p>'+bar(B('再等等','closePop()')+B('点灯开门','phase(\'night\')','hot')))
 }
-function night(){
- let [i,v,r]=who(s.night)
- story('inside',(s.night?'21:50':'18:30')+'　/　'+jobs[i]+'　♡ '+s.trust[i],people[i],'「'+guests[i][v]+(v==0?'\n'+tastes[i][0]:v==3?tastes[i][2]:'')+'」\n\n「'+asks[r]+'」',B('进厨房','kitchen()','hot')+B('送杯热茶','tea()'),i)
-}
+function night(){TIDE.evening()}
 function kitchen(){
  let [i,v,r]=who(s.night)
  let h=spread(row(pic(i,'tiny')+'<strong>'+people[i]+'</strong>')+row(B('补货','market()','mini')+B('返回','night()','mini')))+'<p>「'+asks[r]+'」</p>'
@@ -181,7 +170,7 @@ let side=0
 function plate(i,k=0){
  side=k
  dishId=i;let [j,v,r]=who(s.night)
- popup('出餐前','<div class=dish>'+food(i)+'<div><h3>'+recipes[i][0]+'</h3>'+recipeName(i)+'</div></div><p>「'+asks[r]+'」</p><b>随餐小碟</b>　<small>可选 · 消耗一份对应食材，猜中喜好再加 1 信任</small><div class="line stock">'+sides.map((a,z)=>B(a,'plate('+i+','+z+')','mini '+(side==z?'active':''),z>0&&s.bag[sideCost[z]]<=Number(recipes[i][1].includes(sideCost[z])))).join('')+'</div><small>'+(s.extras[j]?'记得上次喜欢'+sides[j+1]+'。':'')+(k?'小碟将使用 '+items[sideCost[k]]+' ×1。':'')+'</small><hr><small>合口味多付 ¥4，信任 +1。同类替代照原价，跨类只收半价。免单额外获得 1 点信任。</small>'+bar(B('换一道','closePop()')+B('我请客','serve(dishId,true)','go')+B('上菜','serve(dishId,false)','hot')))
+ popup('出餐前','<div class=dish>'+food(i)+'<div><h3>'+recipes[i][0]+'</h3>'+recipeName(i)+'</div></div><p>「'+asks[r]+'」</p><b>随餐小碟</b>　<small>可选 · 消耗一份对应食材，猜中喜好再加 1 信任</small><div class="line stock">'+sides.map((a,z)=>B(a,'plate('+i+','+z+')','mini '+(side==z?'active':''),z>0&&s.bag[sideCost[z]]<=Number(recipes[i][1].includes(sideCost[z])))).join('')+'</div><small>'+(s.extras[j]?'记得上次喜欢'+sides[j+1]+'。':'')+(k?'小碟将使用 '+items[sideCost[k]]+' ×1。':'')+'</small><hr><small>合口味多付 ¥4，信任 +1。同类替代照原价，跨类只收半价。免单额外获得 1 点信任。</small>'+bar(B('换一道','closePop()')+B('请客做菜',"TIDE.begin('night',true)",'go')+B('开始备餐',"TIDE.begin('night')",'hot')))
 }
 function serve(i,free){
  if(s.phase!='night'||i>=0&&!enough(i))return
